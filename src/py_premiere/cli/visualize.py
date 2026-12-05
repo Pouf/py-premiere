@@ -75,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     # Windows consoles/pipes default to the ANSI codepage; project content is
     # UTF-8 and must not crash the report.
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # ty: ignore[not-callable]
     if not args.file.exists():
         print(f"Error: File not found: {args.file}", file=sys.stderr)
         return 1

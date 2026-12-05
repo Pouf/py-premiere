@@ -21,9 +21,9 @@ def test_equality() -> None:
 
 def test_rejects_non_int_ticks() -> None:
     with pytest.raises(TypeError, match="expected an integer"):
-        Time("100")  # type: ignore[arg-type]
+        Time("100")  # ty: ignore[invalid-argument-type]
     with pytest.raises(TypeError, match="expected an integer"):
-        Time(True)  # type: ignore[arg-type]
+        Time(True)
 
 
 def test_seconds_setter() -> None:
@@ -31,7 +31,7 @@ def test_seconds_setter() -> None:
     time.seconds = 0.5
     assert time.ticks == TICKS_PER_SECOND // 2
     with pytest.raises(TypeError, match="expected a number"):
-        time.seconds = "1"  # type: ignore[assignment]
+        time.seconds = "1"  # ty: ignore[invalid-assignment]
 
 
 def test_seconds_rejects_a_value_that_overflows_the_tick_scale() -> None:

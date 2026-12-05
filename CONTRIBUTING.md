@@ -94,7 +94,7 @@ Sample corpus:
 ```sh
 uv run ruff check src tests scripts
 uv run ruff format src tests scripts
-uv run mypy src/py_premiere
+uv run ty check src/py_premiere
 uv run pytest
 uv run zensical build --strict   # docs
 ```

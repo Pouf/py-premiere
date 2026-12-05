@@ -39,7 +39,7 @@ if TYPE_CHECKING:
     )
 
 
-class Problems(list):  # type: ignore[type-arg]
+class Problems(list):
     """The mismatch list, which also records WHICH ground-truth keys were read.
 
     Subclassing `list` keeps every existing call site working while giving
@@ -758,7 +758,7 @@ scripts/run_in_ppro.ps1). By default <file>.json next to each .prproj is used.
     )
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # ty: ignore[not-callable]
     if args.json is not None and len(args.files) > 1:
         print("Error: --json only applies to a single file", file=sys.stderr)
         return 2

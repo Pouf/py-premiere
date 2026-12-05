@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from typing import cast
 
 from .validators import validate_int, validate_number, validate_string
 
@@ -26,7 +27,7 @@ def _timebase_ticks(timebase: object) -> int:
         ticks = timebase.ticks
     else:
         validate_int(timebase)
-        ticks = timebase  # type: ignore[assignment]
+        ticks = cast("int", timebase)
     if ticks <= 0:
         raise ValueError("timebase must be a positive number of ticks per frame")
     return ticks

@@ -22,7 +22,7 @@ def project_copy(tmp_path: Path) -> Path:
     return copy
 
 
-def _first_clip(application: py_premiere.models.Application):  # type: ignore[name-defined]
+def _first_clip(application: py_premiere.models.Application):
     for track in application.project.sequences[0].video_tracks:
         if track.clips:
             return track.clips[0]
@@ -143,8 +143,8 @@ def test_validation_rejects_bad_values(project_copy: Path) -> None:
     sequence = application.project.sequences[0]
     clip = _first_clip(application)
     with pytest.raises(TypeError, match="expected a string"):
-        sequence.name = 123  # type: ignore[assignment]
+        sequence.name = 123  # ty: ignore[invalid-assignment]
     with pytest.raises(TypeError, match="expected a Time"):
-        clip.start = 5  # type: ignore[assignment]
+        clip.start = 5
     with pytest.raises(TypeError, match="expected an integer"):
-        Time("100")  # type: ignore[arg-type]
+        Time("100")  # ty: ignore[invalid-argument-type]

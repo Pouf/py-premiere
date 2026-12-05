@@ -26,7 +26,7 @@ def _param(children: dict[str, str]) -> ComponentParam:
     for tag, text in children.items():
         ET.SubElement(element, tag).text = text
     document = PremiereDocument(ET.Element("PremiereData"), None)
-    return ComponentParam(element, document, None)  # type: ignore[arg-type]
+    return ComponentParam(element, document, None)  # ty: ignore[invalid-argument-type]
 
 
 def test_decodes_a_shape_path() -> None:
@@ -132,4 +132,4 @@ def test_text_resolves_through_the_payload_hash() -> None:
     document = PremiereDocument(root, None)
     empty = ET.Element("ArbVideoComponentParam")
     ET.SubElement(empty, "StartKeyframeValue").set("BinaryHash", "hash-1")
-    assert ComponentParam(empty, document, None).text == "shared"  # type: ignore[arg-type]
+    assert ComponentParam(empty, document, None).text == "shared"  # ty: ignore[invalid-argument-type]

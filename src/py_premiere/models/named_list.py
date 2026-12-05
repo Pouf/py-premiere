@@ -32,7 +32,7 @@ class NamedList(List[T]):
         return any(getattr(item, key) == name for key in self._keys)
 
     # The `str` overload deliberately widens list's signature.
-    @overload  # type: ignore[override]
+    @overload
     def __getitem__(self, key: int) -> T: ...
 
     @overload
@@ -41,7 +41,7 @@ class NamedList(List[T]):
     @overload
     def __getitem__(self, key: str) -> T: ...
 
-    def __getitem__(self, key: int | slice | str) -> T | list[T]:
+    def __getitem__(self, key: int | slice | str) -> T | list[T]:  # ty: ignore[incompatible-method-override]
         if isinstance(key, str):
             for item in self:
                 if self._matches(item, key):

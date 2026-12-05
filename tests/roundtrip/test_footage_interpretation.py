@@ -88,7 +88,7 @@ def test_write_rejects_bad_enum() -> None:
     application = py_premiere.parse(MINIMAL / "03_one_clip.prproj")
     interpretation = application.project.root_item.children[0].footage_interpretation
     with pytest.raises(ValueError):
-        interpretation.field_type = 99  # type: ignore[assignment]
+        interpretation.field_type = 99  # ty: ignore[invalid-assignment]
 
 
 def test_pixel_aspect_ratio_accepts_what_it_returns() -> None:
