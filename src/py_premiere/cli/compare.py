@@ -345,7 +345,7 @@ then by tag in document order. Use pr-inspect for single-file views.
     # Windows consoles/pipes default to the ANSI codepage; project content is
     # UTF-8 and must not crash the report.
     if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # ty: ignore[not-callable]
 
     for path in (args.file1, args.file2):
         if not path.exists():

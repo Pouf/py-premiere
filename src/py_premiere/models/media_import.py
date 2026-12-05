@@ -316,7 +316,7 @@ def read_gif_size(data: bytes) -> tuple[int, int]:
     """The `(width, height)` of a GIF file (its logical screen descriptor)."""
     if data[:6] not in (b"GIF87a", b"GIF89a") or len(data) < 10:
         raise ValueError("not a GIF file")
-    return _unpack_from("<HH", data, 6)  # type: ignore[return-value]
+    return _unpack_from("<HH", data, 6)
 
 
 def read_jpeg_size(data: bytes) -> tuple[int, int]:

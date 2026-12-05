@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 try:
     import importlib.metadata as importlib_metadata
 except ImportError:
-    import importlib_metadata  # type: ignore[import,no-redef]  # Python 3.7
+    import importlib_metadata  # ty: ignore[import-not-found]  # Python 3.7
 
 from .models import TICKS_PER_SECOND, Time
 from .models.skeleton import build_empty_project

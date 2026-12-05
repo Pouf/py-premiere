@@ -15,7 +15,7 @@ import math
 import os
 import re
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 from .color import Color
 
@@ -56,8 +56,8 @@ def _validate_number(
             # NaN/inf pass any bound comparison (always False for NaN) and
             # would serialize as a corrupt value.
             raise ValueError(f"must be a finite number, got {value}")
-        lo = min(instance) if callable(min) else min
-        hi = max(instance) if callable(max) else max
+        lo = cast("float | None", min(instance)) if callable(min) else min
+        hi = cast("float | None", max(instance)) if callable(max) else max
         if lo is not None:
             if exclusive_min and value <= lo:
                 raise ValueError(f"must be > {lo}, got {value}")
